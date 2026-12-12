@@ -13,6 +13,8 @@
 #
 # You should have received a copy of the GNU Affero General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# Modified on 2026-12-12 for K2 Purge: file errors are raised instead of ending the process.
 
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
@@ -115,13 +117,13 @@ def _run_optimizer(config, history_log_path, console_log_path):
             lines = file.readlines()
     except FileNotFoundError:
         print(f"Post-Processing Error: The file doesn't exist in the path {config.filepath}", file=sys.stderr)
-        sys.exit(1)
+        raise  # k2purge: was sys.exit(1), which would reach OrcaSlicer
     except PermissionError:
         print(f"Post-Processing Error: No permission to open the file: {config.filepath}", file=sys.stderr)
-        sys.exit(1)
+        raise  # k2purge: was sys.exit(1), which would reach OrcaSlicer
     except Exception as e:
         print(f"Unexpected Post-Processing Error: {e}", file=sys.stderr)
-        sys.exit(1)
+        raise  # k2purge: was sys.exit(1), which would reach OrcaSlicer
     
     # CONSTANTS & PARAMETERS
     REMAINING_LENGTH = getattr(config, 'len', 64.857)

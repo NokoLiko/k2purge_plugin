@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>ChromaSave SmartPurge Configuration</title>
+<!-- From ChromaSave, Copyright (C) 2026 Luis Miguel Lara (deathstroke-co), AGPL-3.0-or-later.
+     Modified on 2026-12-12 for K2 Purge: name, K2 defaults and only the K2 preset. -->
+<title>K2 Purge</title>
 <style>
   :root {
     --bg: #1e1f22;
@@ -299,7 +301,7 @@
 <body>
   <div class="container">
     <header>
-      <h1>ChromaSave</h1>
+      <h1>K2 Purge</h1>
       <span class="badge">v{{VERSION}}</span>
     </header>
 
@@ -311,12 +313,7 @@
           <label for="len">Remaining Length &mdash; Cutter to Nozzle (mm)</label>
           <input type="number" id="len" min="1" max="250" step="0.001" />
           <div class="presets">
-            <button type="button" class="preset-btn" data-len="83.2">K1 CFS (83.2)</button>
-            <button type="button" class="preset-btn" data-len="76.1">K2 Series / Hi (76.1)</button>
-            <button type="button" class="preset-btn" data-len="64.857">ChromaHead (64.857)</button>
-            <button type="button" class="preset-btn" data-len="63.2">SPARKX i7 (63.2)</button>
-            <button type="button" class="preset-btn" data-len="44.485">Bambu X1/P1 (44.485)</button>
-            <button type="button" class="preset-btn" data-len="38.249">Bambu A1 (38.249)</button>
+            <button type="button" class="preset-btn" data-len="76.1">K2 (76.1)</button>
           </div>
           <span class="hint">Filament distance from cutter blade to nozzle tip.</span>
         </div>
@@ -351,7 +348,7 @@
 
       <div class="target-pill">
         <span>Effective Early-Cut Target (<code>len - sm</code>)</span>
-        <strong id="target_preview">54.86 mm</strong>
+        <strong id="target_preview">66.10 mm</strong>
       </div>
     </section>
 
@@ -362,7 +359,7 @@
         <input type="checkbox" id="pre_cut_retract" />
         <div class="toggle-text">
           <label for="pre_cut_retract">Enable Dynamic Pre-Cut Retraction</label>
-          <span class="hint">Retracts filament before cutting to recover the remaining gap up to Target (Klipper, K2/Hi/K1 CFS, SPARKX i7 &amp; Experimental Bambu Lab).</span>
+          <span class="hint">Retracts filament before cutting to recover the remaining gap up to Target .</span>
           <span class="warn-note">Requires OrcaSlicer's native "Long retraction when cut" to be disabled.</span>
         </div>
       </div>
@@ -371,7 +368,7 @@
         <div class="field" id="field_max_pre_cut_retract">
           <label for="max_pre_cut_retract">Max Pre-Cut Retraction (mm)</label>
           <input type="number" id="max_pre_cut_retract" min="0" max="30" step="0.5" />
-          <span class="hint">Physical safety cap for pre-cut retraction (recommended: 15&ndash;18 mm; max 12 mm on K1 CFS).</span>
+          <span class="hint">Physical safety cap for pre-cut retraction (recommended: 15&ndash;18 mm).</span>
         </div>
       </div>
     </section>
@@ -459,7 +456,7 @@
   };
 
   const DEFAULTS = {
-    len: 64.857,
+    len: 76.1,
     sm: 10.0,
     min_saving: 3.0,
     skip_purge: 2.0,
