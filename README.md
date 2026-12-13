@@ -19,6 +19,8 @@ ChromaSave.
 
 - **El cambio de filamento espera en el conducto.** El macro original se queda en el cortador, encima
   de la cama, mientras el CFS retrae y carga.
+- **Purga con una extrusión común**, no con `BOX_MATERIAL_FLUSH`. Ese comando solo acepta enteros: con
+  decimales detiene Klipper en plena impresión.
 - **Deja el sensor de filamento como estaba.** El original lo enciende siempre, y la descarga del final de
   la impresión puede tomarse como falta de filamento.
 - **Limpia el nozzle** antes de volver a la pieza después de un corte adelantado.

@@ -66,7 +66,7 @@ def test_flush_after_waiting_in_the_chute_returns_to_the_cut_point():
     cut = render("SMARTPURGE_K2_CUT", NEXT_EXTRUDER=0, STAY_IN_CHUTE=1)
     assert not any(line.startswith("RESTORE_GCODE_STATE") for line in cut)
     flush = render("SMARTPURGE_K2_FLUSH", in_chute=1, QUANTITY=100, TEMP=220)
-    assert sum(line.startswith("BOX_MATERIAL_FLUSH") for line in flush) == 3  # 45 mm at most each
+    assert flush.count("G1 E33.33 F360") == 3  # 45 mm at most each
     assert "RESTORE_GCODE_STATE NAME=k2_cut_state MOVE=1 MOVE_SPEED=250.0" in flush
 
 
@@ -80,3 +80,13 @@ def test_filament_sensor_is_left_as_it_was():
     out = render("SMARTPURGE_K2_CUT", NEXT_EXTRUDER=1)
     assert off in out and on not in out
     assert in_order(render("SMARTPURGE_K2_CUT", sensor_on=True, NEXT_EXTRUDER=1), off, on)
+
+
+def test_small_purge_is_exact_and_box_commands_get_no_decimals():
+    """BOX_MATERIAL_FLUSH LEN=2.67 TEMP=220.0 shut Klipper down in the first print (2026-12-12)."""
+    out = render("SMARTPURGE_K2_FLUSH", in_chute=1, QUANTITY=2.6723, TEMP=220, SKIP_THRESHOLD=2.0)
+    assert in_order(out, "M83", "BOX_GO_TO_EXTRUDE_POS", "G91", "G1 E2.67 F360", "G90", "BOX_NOZZLE_CLEAN")
+    assert not any(line.startswith("M109") for line in out)
+    assert "M109 S240" in render("SMARTPURGE_K2_FLUSH", QUANTITY=50, TEMP=240)
+    for line in out + render("SMARTPURGE_K2_CUT", NEXT_EXTRUDER=0, STAY_IN_CHUTE=1):
+        assert not (line.startswith("BOX_") and re.search(r"=\d+\.", line)), line
