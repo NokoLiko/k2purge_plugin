@@ -29,12 +29,12 @@ for block in re.split(r"(?m)^\[gcode_macro ", CFG)[1:]:
     MACROS[name] = (variables, rest.split("gcode:\n", 1)[1])
 
 
-def render(name, in_chute=0, **params):
+def render(name, in_chute=0, sensor_on=False, **params):
     printer = Obj({
         "gcode_macro SMARTPURGE_K2_CONFIG": Obj(MACROS["SMARTPURGE_K2_CONFIG"][0], in_chute=in_chute),
         "output_pin fan0": Obj(value=0.5),
         "output_pin fan2": Obj(value=0.0),
-        "filament_switch_sensor filament_sensor": Obj(),
+        "filament_switch_sensor filament_sensor": Obj(enabled=sensor_on, filament_detected=True),
         "extruder": Obj(target=220.0),
     })  # fmt: skip
     out = jinja2.Environment(variable_start_string="{", variable_end_string="}").from_string(MACROS[name][1])
@@ -73,3 +73,10 @@ def test_flush_after_waiting_in_the_chute_returns_to_the_cut_point():
 def test_nothing_is_purged_below_the_threshold():
     out = render("SMARTPURGE_K2_FLUSH", QUANTITY=0, TEMP=220, SKIP_THRESHOLD=2.0)
     assert not any(line.startswith(("BOX_", "G1")) for line in out)
+
+
+def test_filament_sensor_is_left_as_it_was():
+    on, off = (f"SET_FILAMENT_SENSOR SENSOR=filament_sensor ENABLE={n}" for n in (1, 0))
+    out = render("SMARTPURGE_K2_CUT", NEXT_EXTRUDER=1)
+    assert off in out and on not in out
+    assert in_order(render("SMARTPURGE_K2_CUT", sensor_on=True, NEXT_EXTRUDER=1), off, on)

@@ -103,3 +103,8 @@ def test_failed_file_is_not_written(tmp_path):
     with pytest.raises(p.PurgeError):
         p.process_file(str(f))
     assert f.read_bytes() == before
+
+
+def test_color_with_alpha_does_not_break_the_command(run):
+    out, _ = run(SAMPLE.replace("filament_colour = #000000;#00AA00", "filament_colour = #000000FF;#00AA00FF"))
+    assert not any("#" in line for line in out if p.FLUSH.match(line))

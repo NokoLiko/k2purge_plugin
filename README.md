@@ -19,6 +19,8 @@ ChromaSave.
 
 - **El cambio de filamento espera en el conducto.** El macro original se queda en el cortador, encima
   de la cama, mientras el CFS retrae y carga.
+- **Deja el sensor de filamento como estaba.** El original lo enciende siempre, y la descarga del final de
+  la impresión puede tomarse como falta de filamento.
 - **Limpia el nozzle** antes de volver a la pieza después de un corte adelantado.
 - **Verifica el resultado:** cada cambio tiene que quedar como un corte y una purga, en el mismo orden.
   Si algo no cierra, Orca muestra el error y no exporta el archivo.

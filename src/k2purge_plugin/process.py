@@ -132,7 +132,8 @@ def process(path: str, saved: dict | None = None) -> tuple[list[str], str]:
         # OrcaSlicer already multiplied the table when it wrote it to the file.
         flush_matrix=_floats(settings["flush_volumes_matrix"]),
         flush_multiplier=1.0,
-        colors=colors,
+        # Without the alpha of #RRGGBBAA: the engine would write the code as is, and Klipper cuts a line at "#".
+        colors=[c.strip()[:7] for c in colors],
         types=settings.get("filament_type", ";".join(["PLA"] * n)).split(";"),
         diams=_floats(settings.get("filament_diameter", "")) or [1.75] * n,
         densities=_floats(settings.get("filament_density", "")) or [1.24] * n,
