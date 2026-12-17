@@ -76,6 +76,7 @@ uv build      # deja el .whl en dist/
 | `src/k2purge_plugin/plugin.py` | lado de OrcaSlicer |
 | `src/k2purge_plugin/config_ui.html` | página de configuración |
 | `klipper/SmartPurge_K2.cfg` | macro de la impresora |
+| `assets/` | ícono y descripción para Orca Cloud |
 
 **Publicar una versión:** subir el número en `pyproject.toml` y `_version.py`, y crear un release `vX.Y.Z`.
 El workflow corre los tests y adjunta el wheel y el macro. Con la variable `ORCA_CLOUD_URL` también
