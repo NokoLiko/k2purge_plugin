@@ -1,6 +1,6 @@
 [project]
 name = "k2purge-plugin"
-version = "0.1.2"
+version = "0.2.0"
 description = "OrcaSlicer plugin that purges less filament on the Creality K2 series with CFS"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
