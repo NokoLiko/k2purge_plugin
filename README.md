@@ -78,7 +78,7 @@ uv build      # puts the .whl in dist/
 
 **Releasing:** bump the version in `pyproject.toml` and `_version.py`, and create a `vX.Y.Z` release.
 The workflow runs the tests and attaches the wheel and the macro. With the repository variable
-`ORCA_CLOUD=true` it also publishes to Orca Cloud.
+`ORCA_CLOUD_URL` it also publishes to Orca Cloud.
 
 **Pulling ChromaSave changes:** the `upstream` branch holds its files unmodified.
 `tools/update_upstream.sh <tag>` updates it; then review and `git merge upstream` into `main`.

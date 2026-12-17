@@ -78,7 +78,7 @@ uv build      # deja el .whl en dist/
 | `klipper/SmartPurge_K2.cfg` | macro de la impresora |
 
 **Publicar una versión:** subir el número en `pyproject.toml` y `_version.py`, y crear un release `vX.Y.Z`.
-El workflow corre los tests y adjunta el wheel y el macro. Con la variable `ORCA_CLOUD=true` también
+El workflow corre los tests y adjunta el wheel y el macro. Con la variable `ORCA_CLOUD_URL` también
 publica en Orca Cloud.
 
 **Traer cambios de ChromaSave:** la rama `upstream` tiene sus archivos sin modificar.

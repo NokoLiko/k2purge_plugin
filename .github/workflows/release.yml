@@ -1,10 +1,12 @@
 # On each published GitHub release: test, build the wheel and attach it to the release together with
-# the printer macro. It also publishes to Orca Cloud once the repository variable ORCA_CLOUD is
-# "true" (Settings → Secrets and variables → Actions → Variables). Based on the workflow in the Orca Cloud guide
+# the printer macro. It also publishes to Orca Cloud once the repository variable ORCA_CLOUD_URL is set
+# (Settings → Secrets and variables → Actions → Variables). Based on the workflow in the Orca Cloud guide
 # (https://cloud.orcaslicer.com/wiki/ → "Publish from GitHub").
 #
-# One-time setup in Orca Cloud: Shared Plugins → this plugin → Edit plugin → GitHub publishing →
-# connect "NokoLiko/k2purge_plugin". No secrets needed: it authenticates with GitHub OIDC.
+# One-time setup in Orca Cloud: Plugins → Shared → the plugin → Edit plugin → GitHub publishing →
+# connect "NokoLiko/k2purge_plugin", then copy the "Release workflow URL for this plugin" into
+# ORCA_CLOUD_URL. No secrets needed: it authenticates with GitHub OIDC. The tag must be higher than
+# the version already on Orca Cloud.
 name: Release
 
 on:
@@ -49,9 +51,10 @@ jobs:
         run: gh release upload "$GITHUB_REF_NAME" dist/k2purge_plugin-*.whl klipper/SmartPurge_K2.cfg --clobber
 
       - name: Publish release to OrcaCloud
-        if: vars.ORCA_CLOUD == 'true'
+        if: vars.ORCA_CLOUD_URL != ''
         env:
           PLUGIN_FILES: "dist/k2purge_plugin_any.whl"
+          PUBLISH_URL: ${{ vars.ORCA_CLOUD_URL }}
         run: |
           set -euo pipefail
           oidc_token="$(curl -sS -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
@@ -73,7 +76,7 @@ jobs:
           status="$(curl -sS -o response.json -w '%{http_code}' \
             -H "Authorization: Bearer $oidc_token" \
             "${args[@]}" \
-            https://api.orcaslicer.com/api/v1/plugin-publish/releases)"
+            "$PUBLISH_URL")"
           cat response.json
           echo
           [ "$status" = "201" ]
